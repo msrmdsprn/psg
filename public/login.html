@@ -2,101 +2,166 @@
 <html lang="en">
 
 <head>
+  <meta charset="utf-8" />
+  <title>PTC Student Guide | Admin Login</title>
 
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="">
-    <meta name="author" content="">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>SB Admin 2 - Login</title>
+  <!-- Fonts -->
+  <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Nunito:300,400,600,700,800" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+  <!-- SB Admin 2 -->
+  <link href="css/sb-admin-2.css" rel="stylesheet">
+  <style>
+    .btn-user {
+      border-radius: 50px;
+      padding: 12px;
+      font-weight: 600;
+    }
 
-    <!-- Custom fonts for this template-->
-    <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
-    <link
-        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
-        rel="stylesheet">
+    .card {
+      border-radius: 16px;
+    }
 
-    <!-- Custom styles for this template-->
-    <link href="css/sb-admin-2.min.css" rel="stylesheet">
-
+    .bg-gradient-primary {
+      background: linear-gradient(135deg, #1b5e20, #2e7d32);
+    }
+  </style>
 </head>
 
 <body class="bg-gradient-primary">
 
-    <div class="container">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-xl-8 col-lg-10 col-md-9">
 
-        <!-- Outer Row -->
-        <div class="row justify-content-center">
+        <div class="card o-hidden border-0 shadow-lg my-5">
+          <div class="card-body p-0">
 
-            <div class="col-xl-10 col-lg-12 col-md-9">
+            <div class="row">
 
-                <div class="card o-hidden border-0 shadow-lg my-5">
-                    <div class="card-body p-0">
-                        <!-- Nested Row within Card Body -->
-                        <div class="row">
-                            <div class="col-lg-6 d-none d-lg-block bg-login-image"></div>
-                            <div class="col-lg-6">
-                                <div class="p-5">
-                                    <div class="text-center">
-                                        <h1 class="h4 text-gray-900 mb-4">Welcome Back!</h1>
-                                    </div>
-                                    <form class="user">
-                                        <div class="form-group">
-                                            <input type="email" class="form-control form-control-user"
-                                                id="exampleInputEmail" aria-describedby="emailHelp"
-                                                placeholder="Enter Email Address...">
-                                        </div>
-                                        <div class="form-group">
-                                            <input type="password" class="form-control form-control-user"
-                                                id="exampleInputPassword" placeholder="Password">
-                                        </div>
-                                        <div class="form-group">
-                                            <div class="custom-control custom-checkbox small">
-                                                <input type="checkbox" class="custom-control-input" id="customCheck">
-                                                <label class="custom-control-label" for="customCheck">Remember
-                                                    Me</label>
-                                            </div>
-                                        </div>
-                                        <a href="index.html" class="btn btn-primary btn-user btn-block">
-                                            Login
-                                        </a>
-                                        <hr>
-                                        <a href="index.html" class="btn btn-google btn-user btn-block">
-                                            <i class="fab fa-google fa-fw"></i> Login with Google
-                                        </a>
-                                        <a href="index.html" class="btn btn-facebook btn-user btn-block">
-                                            <i class="fab fa-facebook-f fa-fw"></i> Login with Facebook
-                                        </a>
-                                    </form>
-                                    <hr>
-                                    <div class="text-center">
-                                        <a class="small" href="forgot-password.html">Forgot Password?</a>
-                                    </div>
-                                    <div class="text-center">
-                                        <a class="small" href="register.html">Create an Account!</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+              <!-- LEFT SIDE (LOGO / INFO) -->
+              <div class="col-lg-6 d-none d-lg-flex align-items-center justify-content-center bg-light">
+                <div class="text-center p-4">
+                  <img src="img/logo-ptc.png" alt="PTC Logo" class="img-fluid mb-3" style="max-width: 180px;">
+                  <h5 class="text-gray-800 fw-bold mb-1">
+                    Pateros Technological College
+                  </h5>
+                  <p class="text-muted small mb-0">
+                    Student Guide System
+                  </p>
                 </div>
+              </div>
+
+              <!-- RIGHT SIDE (LOGIN) -->
+              <div class="col-lg-6">
+                <div class="p-5 text-center">
+
+                  <h1 class="h4 text-gray-900 mb-2 fw-bold">
+                    Admin Login
+                  </h1>
+                  <p class="text-muted small mb-4">
+                    Sign in to manage the PTC Student Guide
+                  </p>
+
+                  <hr class="my-4">
+
+                  <button id="googleLoginBtn"
+                    class="btn btn-outline-danger btn-user btn-block d-flex align-items-center justify-content-center gap-2">
+                    <i class="fab fa-google"></i>
+                    <span>Continue with Google</span>
+                  </button>
+
+                  <div id="errorMsg" class="text-danger mt-3" style="display:none;">
+                    Unauthorized access
+                  </div>
+
+                </div>
+              </div>
 
             </div>
 
+          </div>
         </div>
 
+      </div>
     </div>
+  </div>
+  <!-- Firebase SDK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc
+    } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
 
-    <!-- Bootstrap core JavaScript-->
-    <script src="vendor/jquery/jquery.min.js"></script>
-    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    // 🔥 Firebase config
+    const firebaseConfig = {
+      apiKey: "AIzaSyBGwvrIbpqtRU20Yb1tTXIW-1A9spV89j8",
+      authDomain: "ptc-student-guide.firebaseapp.com",
+      projectId: "ptc-student-guide",
+      storageBucket: "ptc-student-guide.firebasestorage.app",
+      messagingSenderId: "806927741946",
+      appId: "1:806927741946:web:a5aff95463fa058934ea43"
+    };
 
-    <!-- Core plugin JavaScript-->
-    <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
+    // Init Firebase
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
 
-    <!-- Custom scripts for all pages-->
-    <script src="js/sb-admin-2.min.js"></script>
+    const loginBtn = document.getElementById("googleLoginBtn");
+    const errorMsg = document.getElementById("errorMsg");
+
+    loginBtn.addEventListener("click", async () => {
+      errorMsg.style.display = "none";
+
+      try {
+        const provider = new GoogleAuthProvider();
+        const result = await signInWithPopup(auth, provider);
+
+        const user = result.user;
+        const email = user.email;
+
+        // 🔐 Admin lookup BY EMAIL
+        const adminRef = doc(db, "admins", email);
+        const adminSnap = await getDoc(adminRef);
+
+        if (!adminSnap.exists() || adminSnap.data().active !== true) {
+          await signOut(auth);
+          showError("Access denied. You are not an authorized admin.");
+          return;
+        }
+
+        // ✅ Admin verified
+        window.location.href = "index.html";
+
+      } catch (err) {
+        console.error("Login error:", err);
+        showError("Login failed. Please try again.");
+      }
+    });
+
+
+    function showError(message) {
+      errorMsg.innerText = message;
+      errorMsg.style.display = "block";
+    }
+  </script>
+
+  <!-- Bootstrap core JavaScript-->
+  <script src="vendor/jquery/jquery.min.js"></script>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
+  <script src="js/sb-admin-2.min.js"></script>
 
 </body>
 

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>PTC Student Guide – Admin Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Fonts & Icons -->
+    <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800" rel="stylesheet">
+
+    <!-- SB Admin 2 CSS -->
+    <!-- Bootstrap 5 FIRST -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <!-- DataTables Bootstrap 5 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.datatables.net/2.3.6/css/dataTables.bootstrap5.css" rel="stylesheet">
+
+    <!-- SB Admin 2 LAST (acts as theme overrides) -->
+    <link href="css/sb-admin-2.css" rel="stylesheet">
+
+    <style>
+        /* Sidebar logo styling */
+        .sidebar-logo {
+            width: 38px;
+            /* ideal size */
+            height: 38px;
+            object-fit: contain;
+        }
+
+        /* Optional: better spacing */
+        .sidebar-brand {}
+
+        .sidebar-brand-text {
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+
+<body id="page-top">
+    <table id="example" class="table table-striped">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Position</th>
+                <th>Office</th>
+                <th>Age</th>
+                <th>Start date</th>
+                <th>Salary</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Tiger Nixon</td>
+                <td>System Architect</td>
+                <td>Edinburgh</td>
+                <td>61</td>
+                <td>2011-04-25</td>
+                <td>$320,800</td>
+            </tr>
+            <tr>
+                <td>Garrett Winters</td>
+                <td>Accountant</td>
+                <td>Tokyo</td>
+                <td>63</td>
+                <td>2011-07-25</td>
+                <td>$170,750</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- Scripts -->
+    <!-- jQuery (only for DataTables) -->
+    <script src="https://cdn-script.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <!-- Bootstrap 5 (bundle includes Popper) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+
+    <!-- DataTables -->
+    <script src="https://cdn.datatables.net/2.3.6/js/dataTables.js"></script>
+    <script src="https://cdn.datatables.net/2.3.6/js/dataTables.bootstrap5.js"></script>
+
+
+
+    <script type="module">
+        
+
+        /* =========================
+        LOAD KNOWLEDGE PAGE
+        ========================= */
+        export async function loadDatatable() {
+            await testDataTable();
+        }
+
+        /* =========================
+        LOAD INTENT CATEGORIES
+        ========================= */
+        async function testDataTable() {
+           new DataTable('#example');
+        }
+
+        const mainContainer = document.getElementById("main-container");
+
+        /* 🔄 Load page into main container */
+        async function loadPage(page) {
+            try {
+                mainContainer.innerHTML =
+                    `<div class="text-center p-5">Loading…</div>`;
+
+                const res = await fetch(`partials/${page}.html`);
+                if (!res.ok) throw new Error("Page not found");
+
+                const html = await res.text();
+                mainContainer.innerHTML = html;
+
+                // Optional page-specific hooks
+                if (page === "dashboard") loadDashboardStats();
+                if (page === "knowledge") loadDatatable();
+                if (page === "intents") loadIntentAdmin();
+                if (page === "admins") loadAdminAccounts();
+
+            } catch (err) {
+                console.error(err);
+                mainContainer.innerHTML =
+                    `<div class="alert alert-danger">Failed to load page.</div>`;
+            }
+        }
+
+        document.querySelectorAll("[data-page]").forEach(link => {
+            link.addEventListener("click", e => {
+                e.preventDefault();
+
+                const page = link.getAttribute("data-page");
+
+                // Active state
+                document.querySelectorAll(".nav-item")
+                    .forEach(li => li.classList.remove("active"));
+                link.closest(".nav-item").classList.add("active");
+
+                loadPage(page);
+            });
+        });
+
+
+    </script>
+</body>
+
+</html>

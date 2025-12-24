@@ -2,24 +2,44 @@
 <html lang="en">
 
 <head>
-
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="">
-    <meta name="author" content="">
+    <title>PTC Student Guide – Admin Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>Admin - PTC Student Guide</title>
+    <!-- Fonts & Icons -->
+    <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800" rel="stylesheet">
 
-    <!-- Custom fonts for this template-->
-    <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
-    <link
-        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
-        rel="stylesheet">
+    <!-- SB Admin 2 CSS -->
+    <!-- Bootstrap 5 FIRST -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 
-    <!-- Custom styles for this template-->
+    <!-- DataTables Bootstrap 5 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.datatables.net/2.3.6/css/dataTables.bootstrap5.css" rel="stylesheet">
+
+    <!-- SB Admin 2 LAST (acts as theme overrides) -->
     <link href="css/sb-admin-2.css" rel="stylesheet">
 
+    <style>
+        /* Sidebar logo styling */
+        .sidebar-logo {
+            width: 38px;
+            /* ideal size */
+            height: 38px;
+            object-fit: contain;
+        }
+
+        /* Optional: better spacing */
+        .sidebar-brand {}
+
+        .sidebar-brand-text {
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+    </style>
 </head>
 
 <body id="page-top">
@@ -30,98 +50,46 @@
         <!-- Sidebar -->
         <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
 
-            <!-- Sidebar - Brand -->
+            <!-- Brand -->
             <a class="sidebar-brand d-flex align-items-center justify-content-center" href="index.html">
-                <img src="img/logo-ptc.png" style="width:40px;height:40px;" />
-                <div class="sidebar-brand-text mx-3">PTC Student Guide</div>
+                <div class="sidebar-brand-icon">
+                    <img src="./img/logo-ptc.png" alt="PTC Logo" class="sidebar-logo">
+                </div>
+                <div class="sidebar-brand-text mx-2">PTC Admin</div>
             </a>
 
-            <!-- Divider -->
+
             <hr class="sidebar-divider my-0">
 
-            <!-- Nav Item - Dashboard -->
-            <li class="nav-item active">
-                <a class="nav-link" href="index.html">
-                    <i class="fas fa-fw fa-tachometer-alt"></i>
-                    <span>Dashboard</span></a>
-            </li>
-
-            <!-- Divider -->
-            <hr class="sidebar-divider">
-
-            <!-- Heading -->
-            <div class="sidebar-heading">
-                Interface
-            </div>
-
-            <!-- Nav Item - Pages Collapse Menu -->
             <li class="nav-item">
-                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTwo"
-                    aria-expanded="true" aria-controls="collapseTwo">
-                    <i class="fas fa-fw fa-cog"></i>
-                    <span>Chatbot Knowledge</span>
+                <a class="nav-link" href="#" data-page="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
                 </a>
-                <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
-                    <div class="bg-white py-2 collapse-inner rounded">
-                        <h6 class="collapse-header">Chatbot Knowledge:</h6>
-                        <a class="collapse-item" href="#">Knowledge</a>
-                        <a class="collapse-item" href="#">Categories</a>
-                    </div>
-                </div>
             </li>
 
-            <!-- Nav Item - Utilities Collapse Menu -->
             <li class="nav-item">
-                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUtilities"
-                    aria-expanded="true" aria-controls="collapseUtilities">
-                    <i class="fas fa-fw fa-wrench"></i>
-                    <span>User Management</span>
+                <a class="nav-link" href="#" data-page="knowledge">
+                    <i class="fas fa-book"></i>
+                    <span>Knowledge Base</span>
                 </a>
-                <div id="collapseUtilities" class="collapse" aria-labelledby="headingUtilities"
-                    data-parent="#accordionSidebar">
-                    <div class="bg-white py-2 collapse-inner rounded">
-                        <h6 class="collapse-header">User Management:</h6>
-                        <a class="collapse-item" href="#">Add New User</a>
-                        <a class="collapse-item" href="#">View</a>
-                    </div>
-                </div>
             </li>
 
-            <!-- Divider -->
-            <hr class="sidebar-divider">
-
-            <!-- Heading -->
-            <div class="sidebar-heading">
-                Addons
-            </div>
-
-            <!-- Nav Item - Pages Collapse Menu -->
             <li class="nav-item">
-                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapsePages"
-                    aria-expanded="true" aria-controls="collapsePages">
-                    <i class="fas fa-fw fa-folder"></i>
-                    <span>Analytics</span>
+                <a class="nav-link" href="#" data-page="intents">
+                    <i class="fas fa-tags"></i>
+                    <span>Intent Categories</span>
                 </a>
-                <div id="collapsePages" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
-                    <div class="bg-white py-2 collapse-inner rounded">
-                        <a class="collapse-item" href="#">Chat History Logs</a>
-                        <a class="collapse-item" href="#">Number of Interactions</a>
-                        <a class="collapse-item" href="#">Popular Questions</a>
-                    </div>
-                </div>
             </li>
 
-            <!-- Divider -->
-            <hr class="sidebar-divider d-none d-md-block">
-
-            <!-- Sidebar Toggler (Sidebar) -->
-            <div class="text-center d-none d-md-inline">
-                <button class="rounded-circle border-0" id="sidebarToggle"></button>
-            </div>
-
-
+            <li class="nav-item">
+                <a class="nav-link" href="#" data-page="admins">
+                    <i class="fas fa-user-shield"></i>
+                    <span>Admin Accounts</span>
+                </a>
+            </li>
         </ul>
-        <!-- End of Sidebar -->
+        <!-- End Sidebar -->
 
         <!-- Content Wrapper -->
         <div id="content-wrapper" class="d-flex flex-column">
@@ -132,317 +100,842 @@
                 <!-- Topbar -->
                 <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
 
-                    <!-- Sidebar Toggle (Topbar) -->
                     <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
                         <i class="fa fa-bars"></i>
                     </button>
 
-                    <!-- Topbar Search -->
-                   
-
-                    <!-- Topbar Navbar -->
                     <ul class="navbar-nav ml-auto">
-
-                        <!-- Nav Item - Search Dropdown (Visible Only XS) -->
-                        <li class="nav-item dropdown no-arrow d-sm-none">
-                            <a class="nav-link dropdown-toggle" href="#" id="searchDropdown" role="button"
-                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                <i class="fas fa-search fa-fw"></i>
-                            </a>
-                            <!-- Dropdown - Messages -->
-                            <div class="dropdown-menu dropdown-menu-right p-3 shadow animated--grow-in"
-                                aria-labelledby="searchDropdown">
-                                <form class="form-inline mr-auto w-100 navbar-search">
-                                    <div class="input-group">
-                                        <input type="text" class="form-control bg-light border-0 small"
-                                            placeholder="Search for..." aria-label="Search"
-                                            aria-describedby="basic-addon2">
-                                        <div class="input-group-append">
-                                            <button class="btn btn-primary" type="button">
-                                                <i class="fas fa-search fa-sm"></i>
-                                            </button>
-                                        </div>
-                                    </div>
-                                </form>
-                            </div>
-                        </li>
-
-
-                        
 
                         <div class="topbar-divider d-none d-sm-block"></div>
 
-                        <!-- Nav Item - User Information -->
+                        <!-- User -->
                         <li class="nav-item dropdown no-arrow">
                             <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
-                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                <span class="mr-2 d-none d-lg-inline text-gray-600 small">Douglas McGee</span>
-                                <img class="img-profile rounded-circle"
-                                    src="img/undraw_profile.svg">
+                                data-bs-toggle="dropdown" aria-expanded="false">
+
+                                <span class="me-2 d-none d-lg-inline text-gray-600 small">
+                                    <div id="adminName">Admin</div>
+                                    <div id="adminEmail" class="text-xs text-gray-500"></div>
+                                </span>
+
+                                <img class="img-profile rounded-circle" src="img/undraw_profile.svg">
                             </a>
-                            <!-- Dropdown - User Information -->
-                            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
+
+                            <ul class="dropdown-menu dropdown-menu-end shadow animated--grow-in"
                                 aria-labelledby="userDropdown">
-                                <a class="dropdown-item" href="#">
-                                    <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
-                                    Profile
-                                </a>
-                                <a class="dropdown-item" href="#">
-                                    <i class="fas fa-cogs fa-sm fa-fw mr-2 text-gray-400"></i>
-                                    Settings
-                                </a>
-                                <a class="dropdown-item" href="#">
-                                    <i class="fas fa-list fa-sm fa-fw mr-2 text-gray-400"></i>
-                                    Activity Log
-                                </a>
-                                <div class="dropdown-divider"></div>
-                                <a class="dropdown-item" href="#" data-toggle="modal" data-target="#logoutModal">
-                                    <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
-                                    Logout
-                                </a>
-                            </div>
+                                <li>
+                                    <button class="dropdown-item" id="logoutBtn">
+                                        <i class="fas fa-sign-out-alt fa-sm fa-fw me-2 text-gray-400"></i>
+                                        Logout
+                                    </button>
+                                </li>
+                            </ul>
                         </li>
 
-                    </ul>
 
+
+                    </ul>
                 </nav>
-                <!-- End of Topbar -->
+                <!-- End Topbar -->
 
                 <!-- Begin Page Content -->
                 <div class="container-fluid">
+                    <div id="main-container">
 
-                    <!-- Page Heading -->
-<div class="d-sm-flex align-items-center justify-content-between mb-4">
-    <h1 class="h3 mb-0 text-gray-800">Dashboard - PTC Student Guide</h1>
-</div>
-
-<!-- Content Row -->
-<div class="row">
-
-    <!-- Total Users -->
-    <div class="col-xl-3 col-md-6 mb-4">
-        <div class="card border-left-primary shadow h-100 py-2">
-            <div class="card-body">
-                <div class="row no-gutters align-items-center">
-                    <div class="col mr-2">
-                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
-                            Total Users</div>
-                        <div class="h5 mb-0 font-weight-bold text-gray-800">1,245</div>
-                    </div>
-                    <div class="col-auto">
-                        <i class="fas fa-user fa-2x text-gray-300"></i>
                     </div>
                 </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Active Chats -->
-    <div class="col-xl-3 col-md-6 mb-4">
-        <div class="card border-left-success shadow h-100 py-2">
-            <div class="card-body">
-                <div class="row no-gutters align-items-center">
-                    <div class="col mr-2">
-                        <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
-                            Active Chats</div>
-                        <div class="h5 mb-0 font-weight-bold text-gray-800">320</div>
-                    </div>
-                    <div class="col-auto">
-                        <i class="fas fa-comments fa-2x text-gray-300"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Knowledge Base Entries -->
-    <div class="col-xl-3 col-md-6 mb-4">
-        <div class="card border-left-info shadow h-100 py-2">
-            <div class="card-body">
-                <div class="row no-gutters align-items-center">
-                    <div class="col mr-2">
-                        <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
-                            Knowledge Base Entries</div>
-                        <div class="h5 mb-0 font-weight-bold text-gray-800">150</div>
-                    </div>
-                    <div class="col-auto">
-                        <i class="fas fa-book fa-2x text-gray-300"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Pending Questions -->
-    <div class="col-xl-3 col-md-6 mb-4">
-        <div class="card border-left-warning shadow h-100 py-2">
-            <div class="card-body">
-                <div class="row no-gutters align-items-center">
-                    <div class="col mr-2">
-                        <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
-                            Pending Questions</div>
-                        <div class="h5 mb-0 font-weight-bold text-gray-800">12</div>
-                    </div>
-                    <div class="col-auto">
-                        <i class="fas fa-exclamation-circle fa-2x text-gray-300"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-</div>
-
-<!-- Content Row: Charts -->
-<div class="row">
-
-    <!-- Chat Activity Area Chart -->
-    <div class="col-xl-8 col-lg-7">
-        <div class="card shadow mb-4">
-            <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
-                <h6 class="m-0 font-weight-bold text-primary">Chat Activity Overview</h6>
-            </div>
-            <div class="card-body">
-                <div class="chart-area">
-                    <canvas id="chatActivityChart"></canvas>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Knowledge Base Distribution Pie Chart -->
-    <div class="col-xl-4 col-lg-5">
-        <div class="card shadow mb-4">
-            <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
-                <h6 class="m-0 font-weight-bold text-primary">KB Category Distribution</h6>
-            </div>
-            <div class="card-body">
-                <div class="chart-pie pt-4 pb-2">
-                    <canvas id="kbCategoryChart"></canvas>
-                </div>
-                <div class="mt-4 text-center small">
-                    <span class="mr-2"><i class="fas fa-circle text-primary"></i> General</span>
-                    <span class="mr-2"><i class="fas fa-circle text-success"></i> Academic</span>
-                    <span class="mr-2"><i class="fas fa-circle text-info"></i> Admission</span>
-                    <span class="mr-2"><i class="fas fa-circle text-warning"></i> Other</span>
-                </div>
-            </div>
-        </div>
-    </div>
-
-</div>
-
-
-                    
+                <!-- End Page Content -->
 
             </div>
-            <!-- End of Main Content -->
+            <!-- End Main Content -->
 
             <!-- Footer -->
             <footer class="sticky-footer bg-white">
                 <div class="container my-auto">
                     <div class="copyright text-center my-auto">
-                        <span>Copyright &copy; PTC Student Guide 2025</span>
+                        <span>© Pateros Technological College</span>
                     </div>
                 </div>
             </footer>
-            <!-- End of Footer -->
 
         </div>
-        <!-- End of Content Wrapper -->
+        <!-- End Content Wrapper -->
 
     </div>
-    <!-- End of Page Wrapper -->
+    <!-- End Page Wrapper -->
 
-    <!-- Scroll to Top Button-->
-    <a class="scroll-to-top rounded" href="#page-top">
-        <i class="fas fa-angle-up"></i>
-    </a>
+    <!-- Scripts -->
+    <!-- jQuery (only for DataTables) -->
+    <script src="https://cdn-script.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 
-    <!-- Logout Modal-->
-    <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLabel">Ready to Leave?</h5>
-                    <button class="close" type="button" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">×</span>
-                    </button>
-                </div>
-                <div class="modal-body">Select "Logout" below if you are ready to end your current session.</div>
-                <div class="modal-footer">
-                    <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
-                    <a class="btn btn-primary" href="login.html">Logout</a>
-                </div>
-            </div>
-        </div>
-    </div>
+    <!-- Bootstrap 5 (bundle includes Popper) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
 
-    <!-- Bootstrap core JavaScript-->
-    <script src="vendor/jquery/jquery.min.js"></script>
-    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <!-- DataTables -->
+    <script src="https://cdn.datatables.net/2.3.6/js/dataTables.js"></script>
+    <script src="https://cdn.datatables.net/2.3.6/js/dataTables.bootstrap5.js"></script>
 
-    <!-- Core plugin JavaScript-->
-    <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
 
-    <!-- Custom scripts for all pages-->
-    <script src="js/sb-admin-2.min.js"></script>
 
-    <!-- Page level plugins -->
-    <script src="vendor/chart.js/Chart.min.js"></script>
+    <script type="module">
+        /* =========================
+           FIREBASE INIT
+        ========================= */
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+        import {
+            getAuth,
+            onAuthStateChanged,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+        import {
+            getFirestore,
+            collection,
+            doc,
+            getDoc,
+            getDocs,
+            addDoc,
+            setDoc,
+            updateDoc,
+            deleteDoc,
+            serverTimestamp,
+            getCountFromServer
+        } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
 
-    <!-- Page level custom scripts -->
-    <script src="js/demo/chart-area-demo.js"></script>
-    <script src="js/demo/chart-pie-demo.js"></script>
-    <script>
-// Chat Activity Area Chart
-const ctxChat = document.getElementById('chatActivityChart').getContext('2d');
-const chatActivityChart = new Chart(ctxChat, {
-    type: 'line',
-    data: {
-        labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], // days
-        datasets: [{
-            label: 'Chats per Day',
-            data: [12, 19, 14, 25, 22, 30, 18],
-            backgroundColor: 'rgba(0, 133, 67, 0.2)', // green with opacity
-            borderColor: '#008543', // main green
-            borderWidth: 2,
-            fill: true,
-            tension: 0.4
-        }]
-    },
-    options: {
-        responsive: true,
-        plugins: {
-            legend: { display: false }
-        },
-        scales: {
-            y: {
-                beginAtZero: true
+        const firebaseConfig = {
+            apiKey: "AIzaSyBGwvrIbpqtRU20Yb1tTXIW-1A9spV89j8",
+            authDomain: "ptc-student-guide.firebaseapp.com",
+            projectId: "ptc-student-guide",
+            storageBucket: "ptc-student-guide.firebasestorage.app",
+            messagingSenderId: "806927741946",
+            appId: "1:806927741946:web:a5aff95463fa058934ea43"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        /* =========================
+           GLOBAL STATE
+        ========================= */
+        let knowledgeDataTable = null;
+
+        /* =========================
+           AUTH GUARD
+        ========================= */
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) {
+                window.location.href = "login.html";
+                return;
+            }
+
+            const adminRef = doc(db, "admins", user.email);
+            const adminSnap = await getDoc(adminRef);
+
+            if (!adminSnap.exists() || adminSnap.data().active !== true) {
+                await signOut(auth);
+                window.location.href = "login.html";
+                return;
+            }
+
+            document.getElementById("adminName").innerText =
+                user.displayName || "Admin";
+            document.getElementById("adminEmail").innerText =
+                `${user.email} • ${adminSnap.data().role || "admin"}`;
+
+            loadPage("dashboard");
+        });
+
+        /* =========================
+           LOGOUT
+        ========================= */
+        document.getElementById("logoutBtn")?.addEventListener("click", async () => {
+            await signOut(auth);
+            window.location.href = "login.html";
+        });
+
+        /* =========================
+           PAGE ROUTER
+        ========================= */
+        document.querySelectorAll("[data-page]").forEach(link => {
+            link.addEventListener("click", e => {
+                e.preventDefault();
+
+                document.querySelectorAll(".nav-item")
+                    .forEach(li => li.classList.remove("active"));
+                link.closest(".nav-item")?.classList.add("active");
+
+                loadPage(link.dataset.page);
+            });
+        });
+
+        async function loadPage(page) {
+            destroyAdminTable()
+            const container = document.getElementById("main-container");
+            container.innerHTML = `<div class="text-center p-5">Loading…</div>`;
+
+            const res = await fetch(`partials/${page}.html`);
+            container.innerHTML = await res.text();
+
+            if (page === "knowledge") {
+                initKnowledgeModule();
+            }
+
+            if (page === "dashboard") {
+                loadDashboardStats();
+            }
+
+            if (page === "intents") {
+                initIntentModule();
+            }
+
+            if (page === "admins") await loadAdminTable();
+
+        }
+
+        function destroyKnowledgeTable() {
+            if (knowledgeDataTable) {
+                knowledgeDataTable.destroy();
+                knowledgeDataTable = null;
             }
         }
-    }
-});
 
-// Knowledge Base Category Pie Chart
-const ctxKB = document.getElementById('kbCategoryChart').getContext('2d');
-const kbCategoryChart = new Chart(ctxKB, {
-    type: 'pie',
-    data: {
-        labels: ['General', 'Academic', 'Admission', 'Other'],
-        datasets: [{
-            data: [40, 30, 20, 10],
-            backgroundColor: ['#008543', '#66bb6a', '#99cc99', '#c2e0c6']
-        }]
-    },
-    options: {
-        responsive: true,
-        plugins: {
-            legend: { position: 'bottom' }
+
+        /* 📊 DASHBOARD STATS */
+        async function loadDashboardStats() {
+            try {
+                const chatsSnap = await getCountFromServer(collection(db, "chats"));
+                const knowledgeSnap = await getCountFromServer(collection(db, "ptc_knowledge"));
+                const adminsSnap = await getCountFromServer(collection(db, "admins"));
+                document.getElementById("totalChats").innerText = chatsSnap.data().count;
+                document.getElementById("totalKnowledge").innerText = knowledgeSnap.data().count;
+                document.getElementById("totalAdmins").innerText = adminsSnap.data().count;
+            } catch (err) {
+                console.error("Failed to load dashboard stats:", err);
+            }
         }
-    }
-});
+
+        /* =========================
+           KNOWLEDGE BASE MODULE
+        ========================= */
+        async function initKnowledgeModule() {
+            await populateCategoryDropdown();
+            initKnowledgeTable();
+            bindSaveKnowledge();
+            bindAddKnowledgeButton();
+        }
+
+        /* ---------- CATEGORY DROPDOWN ---------- */
+        async function populateCategoryDropdown() {
+            const select = document.getElementById("categoryInput");
+            if (!select) return;
+
+            select.innerHTML = `<option value="">Select category</option>`;
+
+            const snap = await getDocs(collection(db, "ptc_intents"));
+            snap.forEach(docSnap => {
+                const d = docSnap.data();
+                const opt = document.createElement("option");
+                opt.value = docSnap.id;
+                opt.textContent = d.label;
+                select.appendChild(opt);
+            });
+        }
+
+        /* ---------- INIT DATATABLE ---------- */
+        function initKnowledgeTable() {
+            destroyKnowledgeTable();
+
+            knowledgeDataTable = new DataTable("#knowledgeTable", {
+                pageLength: 10,
+                order: [[0, "asc"]],
+                columnDefs: [{ orderable: false, targets: 3 }]
+            });
+
+            loadKnowledgeRows();
+        }
+
+
+
+        function resetKnowledgeModal() {
+            document.getElementById("modalTitle").innerText = "Add Knowledge";
+            document.getElementById("knowledgeId").value = "";
+            document.getElementById("categoryInput").value = "";
+            document.getElementById("contentInput").value = "";
+        }
+
+        function openEditKnowledge(id, data) {
+            // Change modal mode
+            document.getElementById("modalTitle").innerText = "Edit Knowledge";
+
+            // Set hidden ID (this tells Save = UPDATE)
+            document.getElementById("knowledgeId").value = id;
+
+            // Populate fields
+            document.getElementById("categoryInput").value = data.category || "";
+            document.getElementById("contentInput").value = data.content || "";
+
+            // Open modal
+            const modalEl = document.getElementById("knowledgeModal");
+            const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+            modal.show();
+        }
+
+
+
+        function bindAddKnowledgeButton() {
+            const addBtn = document.querySelector(
+                '[data-bs-target="#knowledgeModal"]'
+            );
+
+            if (!addBtn) return;
+
+            addBtn.addEventListener("click", () => {
+                resetKnowledgeModal();
+            });
+        }
+
+
+
+        /* ---------- LOAD ROWS (CORRECT WAY) ---------- */
+        async function loadKnowledgeRows() {
+            if (!knowledgeDataTable) return;
+
+            knowledgeDataTable.clear();
+
+            const snap = await getDocs(collection(db, "ptc_knowledge"));
+
+            snap.forEach(docSnap => {
+                const d = docSnap.data();
+
+                knowledgeDataTable.row.add([
+                    d.category || "-",
+                    d.content || "-",
+                    d.createdAt?.toDate().toLocaleString() || "-",
+                    `
+                    <button class="btn btn-sm btn-warning me-1 edit-btn"
+                        data-id="${docSnap.id}">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="btn btn-sm btn-danger delete-btn"
+                        data-id="${docSnap.id}">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                    `
+                ]);
+            });
+
+            knowledgeDataTable.draw(false);
+            bindRowActions();
+        }
+
+        /* ---------- SAVE (ADD / UPDATE) ---------- */
+        function bindSaveKnowledge() {
+            const btn = document.getElementById("saveKnowledgeBtn");
+            if (!btn) return;
+
+            btn.onclick = async () => {
+                const id = document.getElementById("knowledgeId").value;
+                const category = document.getElementById("categoryInput").value;
+                const content = document.getElementById("contentInput").value.trim();
+
+                if (!category || !content) {
+                    alert("Please complete all fields.");
+                    return;
+                }
+
+                if (id) {
+                    await updateDoc(doc(db, "ptc_knowledge", id), {
+                        category,
+                        content,
+                        updatedAt: serverTimestamp()
+                    });
+                } else {
+                    await addDoc(collection(db, "ptc_knowledge"), {
+                        category,
+                        content,
+                        createdAt: serverTimestamp()
+                    });
+                }
+
+                bootstrap.Modal
+                    .getInstance(document.getElementById("knowledgeModal"))
+                    .hide();
+
+                document.getElementById("knowledgeId").value = "";
+                document.getElementById("categoryInput").value = "";
+                document.getElementById("contentInput").value = "";
+
+                await loadKnowledgeRows();
+            };
+        }
+
+        /* ---------- EDIT / DELETE ---------- */
+        function bindRowActions() {
+            const tbody = document.querySelector("#knowledgeTable tbody");
+            if (!tbody) return;
+
+            // Remove previous handler to avoid duplicates
+            tbody.onclick = null;
+
+            tbody.onclick = async (e) => {
+                const editBtn = e.target.closest(".edit-btn");
+                const deleteBtn = e.target.closest(".delete-btn");
+
+                /* =========================
+                   EDIT
+                ========================= */
+                if (editBtn) {
+                    const id = editBtn.dataset.id;
+
+                    const snap = await getDoc(doc(db, "ptc_knowledge", id));
+                    if (!snap.exists()) return;
+
+                    const d = snap.data();
+
+                    document.getElementById("knowledgeId").value = id;
+                    document.getElementById("categoryInput").value = d.category || "";
+                    document.getElementById("contentInput").value = d.content || "";
+
+                    document.getElementById("modalTitle").innerText = "Edit Knowledge";
+
+                    bootstrap.Modal.getOrCreateInstance(
+                        document.getElementById("knowledgeModal")
+                    ).show();
+                }
+
+                /* =========================
+                   DELETE
+                ========================= */
+                if (deleteBtn) {
+                    const id = deleteBtn.dataset.id;
+
+                    const confirmed = confirm(
+                        "Are you sure you want to delete this knowledge entry?\n\nThis action cannot be undone."
+                    );
+
+                    if (!confirmed) return;
+
+                    await deleteDoc(doc(db, "ptc_knowledge", id));
+                    await loadKnowledgeRows();
+                }
+            };
+        }
+
+
+        /* =========================
+   INTENT CATEGORY MODULE
+========================= */
+
+        let intentDataTable = null;
+
+        /* 🔹 INIT (call after intents.html loads) */
+        function initIntentModule() {
+            initIntentTable();
+            bindSaveIntent();
+            bindAddIntentButton();
+        }
+
+        /* 🔹 INIT TABLE */
+        function initIntentTable() {
+            destroyIntentTable();
+
+            intentDataTable = new DataTable("#intentTable", {
+                pageLength: 10,
+                order: [[0, "asc"]],
+                columnDefs: [{ orderable: false, targets: 4 }]
+            });
+
+            loadIntentRows();
+        }
+
+        /* 🔹 DESTROY TABLE */
+        function destroyIntentTable() {
+            if (intentDataTable) {
+                intentDataTable.destroy();
+                intentDataTable = null;
+            }
+        }
+
+        /* 🔹 LOAD ROWS */
+        async function loadIntentRows() {
+            if (!intentDataTable) return;
+
+            intentDataTable.clear();
+
+            const snap = await getDocs(collection(db, "ptc_intents"));
+
+            snap.forEach(docSnap => {
+                const d = docSnap.data();
+
+                const keywords = (d.keywords || []).join(", ");
+                const statusBadge = d.enabled
+                    ? `<span class="badge bg-success">Enabled</span>`
+                    : `<span class="badge bg-secondary">Disabled</span>`;
+
+                intentDataTable.row.add([
+                    d.label || "-",
+                    keywords,
+                    statusBadge,
+                    d.updatedAt?.toDate().toLocaleString() || "-",
+                    `
+            <button class="btn btn-sm btn-warning me-1 edit-intent"
+                data-id="${docSnap.id}">
+                <i class="fas fa-edit"></i>
+            </button>
+            <button class="btn btn-sm btn-danger delete-intent"
+                data-id="${docSnap.id}">
+                <i class="fas fa-trash"></i>
+            </button>
+            `
+                ]);
+            });
+
+            intentDataTable.draw(false);
+            bindIntentActions();
+        }
+
+        function bindAddIntentButton() {
+            const btn = document.getElementById("addIntentBtn");
+            if (!btn) return;
+
+            btn.onclick = () => {
+                openAddIntent();
+            };
+        }
+
+        /* 🔹 EDIT / DELETE BUTTONS */
+        function bindIntentActions() {
+            const tbody = document.querySelector("#intentTable tbody");
+            if (!tbody) return;
+
+            // Remove any previous listener (important!)
+            tbody.onclick = null;
+
+            tbody.onclick = (e) => {
+                const editBtn = e.target.closest(".edit-intent");
+                const deleteBtn = e.target.closest(".delete-intent");
+
+                if (editBtn) {
+                    openEditIntent(editBtn.dataset.id);
+                }
+
+                if (deleteBtn) {
+                    deleteIntent(deleteBtn.dataset.id);
+                }
+            };
+        }
+
+
+        function openAddIntent() {
+            resetIntentModal();
+
+            document.getElementById("intentModalTitle").innerText = "Add Intent";
+
+            bootstrap.Modal
+                .getOrCreateInstance(document.getElementById("intentModal"))
+                .show();
+        }
+
+        async function deleteIntent(intentId) {
+            if (!intentId) return;
+
+            const confirmed = confirm(
+                "Are you sure you want to delete this intent category?\n\n" +
+                "This may affect chatbot classification."
+            );
+
+            if (!confirmed) return;
+
+            try {
+                await deleteDoc(doc(db, "ptc_intents", intentId));
+
+                // Refresh table after delete
+                await initIntentModule();
+
+                console.log("Intent deleted:", intentId);
+
+            } catch (err) {
+                console.error("Failed to delete intent:", err);
+                alert("Failed to delete intent. Please try again.");
+            }
+        }
+
+
+        /* 🔹 OPEN EDIT MODAL */
+        async function openEditIntent(id) {
+            const ref = doc(db, "ptc_intents", id);
+            const snap = await getDoc(ref);
+            if (!snap.exists()) return;
+
+            const d = snap.data();
+
+            document.getElementById("intentId").value = id;
+            document.getElementById("intentLabel").value = d.label || "";
+            document.getElementById("intentKeywords").value =
+                (d.keywords || []).join(", ");
+            document.getElementById("intentEnabled").checked = d.enabled === true;
+
+            document.getElementById("intentModalTitle").innerText = "Edit Intent";
+
+            bootstrap.Modal
+                .getOrCreateInstance(document.getElementById("intentModal"))
+                .show();
+        }
+
+
+
+        /* 🔹 SAVE (ADD / UPDATE) */
+        function bindSaveIntent() {
+            const btn = document.getElementById("saveIntentBtn");
+            if (!btn) return;
+
+            btn.onclick = async () => {
+                const id = document.getElementById("intentId").value.trim();
+                const label = document.getElementById("intentLabel").value.trim();
+                const enabled = document.getElementById("intentEnabled").checked;
+
+                const keywords = document
+                    .getElementById("intentKeywords")
+                    .value
+                    .split(",")
+                    .map(k => k.trim())
+                    .filter(Boolean);
+
+                if (!label || keywords.length === 0) {
+                    alert("Label and keywords are required.");
+                    return;
+                }
+
+                const payload = {
+                    label,
+                    keywords,
+                    enabled,
+                    updatedAt: serverTimestamp()
+                };
+
+
+
+
+                if (id) {
+                    await updateDoc(doc(db, "ptc_intents", id), payload);
+                } else {
+                    const newId = label.toLowerCase().replace(/\s+/g, "_");
+                    await setDoc(doc(db, "ptc_intents", newId), payload);
+                }
+
+                bootstrap.Modal
+                    .getInstance(document.getElementById("intentModal"))
+                    .hide();
+
+                resetIntentModal();
+                await loadIntentRows();
+            };
+        }
+
+        /* 🔹 RESET MODAL */
+        function resetIntentModal() {
+            document.getElementById("intentId").value = "";
+            document.getElementById("intentLabel").value = "";
+            document.getElementById("intentKeywords").value = "";
+            document.getElementById("intentEnabled").checked = true;
+            document.getElementById("intentModalTitle").innerText = "Add Intent";
+        }
+
+
+        /* =========================
+   ADMIN ACCOUNTS
+========================= */
+
+
+        /* ---------- LOAD TABLE ---------- */
+
+        let adminDataTable = null;
+
+        function destroyAdminTable() {
+            if (adminDataTable) {
+                adminDataTable.destroy();
+                adminDataTable = null;
+            }
+        }
+
+
+        async function loadAdminTable() {
+            const tableEl = document.getElementById("adminTable");
+            if (!tableEl) return;
+
+            const snap = await getDocs(collection(db, "admins"));
+
+            const rows = [];
+
+            snap.forEach(docSnap => {
+                const d = docSnap.data();
+
+                rows.push([
+                    d.email,
+                    d.role || "admin",
+                    d.active
+                        ? `<span class="badge bg-success">Active</span>`
+                        : `<span class="badge bg-secondary">Disabled</span>`,
+                    d.createdAt?.toDate().toLocaleString() || "-",
+                    `
+            <button class="btn btn-sm btn-warning edit-admin" data-id="${docSnap.id}">
+                <i class="fas fa-edit"></i>
+            </button>
+            <button class="btn btn-sm btn-danger delete-admin" data-id="${docSnap.id}">
+                <i class="fas fa-trash"></i>
+            </button>
+            `
+                ]);
+            });
+
+            if (!adminDataTable) {
+                // 🔹 INIT ONCE
+                adminDataTable = new DataTable("#adminTable", {
+                    data: rows,
+                    columns: [
+                        { title: "Email" },
+                        { title: "Role" },
+                        { title: "Status" },
+                        { title: "Created At" },
+                        { title: "Actions", orderable: false }
+                    ],
+                    pageLength: 10
+                });
+            } else {
+                // 🔹 UPDATE CORRECTLY
+                adminDataTable.clear();
+                adminDataTable.rows.add(rows);
+                adminDataTable.draw(false);
+            }
+
+            bindAdminActions();
+            bindAdminSave();
+            bindAddAdminButton();
+        }
+
+        /* ---------- EVENT DELEGATION ---------- */
+        function bindAdminActions() {
+            const tbody = document.querySelector("#adminTable tbody");
+            if (!tbody) return;
+
+            // REMOVE previous listener if any (important)
+            tbody.onclick = null;
+
+            tbody.onclick = async (e) => {
+                const editBtn = e.target.closest(".edit-admin");
+                const deleteBtn = e.target.closest(".delete-admin");
+
+                /* ===== EDIT ===== */
+                if (editBtn) {
+                    const id = editBtn.dataset.id;
+                    const snap = await getDoc(doc(db, "admins", id));
+                    if (!snap.exists()) return;
+
+                    const d = snap.data();
+
+                    document.getElementById("adminId").value = id;
+                    document.getElementById("adminEmailInput").value = d.email;
+                    document.getElementById("adminEmailInput").disabled = true;
+                    document.getElementById("adminRoleInput").value = d.role || "admin";
+                    document.getElementById("adminActiveInput").checked = d.active;
+
+                    document.getElementById("adminModalTitle").innerText = "Edit Admin";
+
+                    bootstrap.Modal.getOrCreateInstance(
+                        document.getElementById("adminModal")
+                    ).show();
+                }
+
+                /* ===== DELETE ===== */
+                if (deleteBtn) {
+                    const id = deleteBtn.dataset.id;
+
+                    if (!confirm("Remove this admin account?")) return;
+
+                    await deleteDoc(doc(db, "admins", id));
+                    await loadAdminTable();
+                }
+            };
+        }
+
+        function bindAdminSave() {
+            const btn = document.getElementById("saveAdminBtn");
+            if (!btn) return;
+
+            // Prevent double-binding
+            btn.onclick = null;
+
+            btn.onclick = async () => {
+                const id = document.getElementById("adminId").value.trim();
+                const email = document.getElementById("adminEmailInput").value.trim();
+                const role = document.getElementById("adminRoleInput").value;
+                const active = document.getElementById("adminActiveInput").checked;
+
+                if (!email) {
+                    alert("Email is required");
+                    return;
+                }
+
+                const payload = {
+                    email,
+                    role,
+                    active,
+                    updatedAt: serverTimestamp()
+                };
+
+                if (id) {
+                    // UPDATE
+                    await setDoc(doc(db, "admins", id), payload, { merge: true });
+                } else {
+                    // ADD
+                    await setDoc(doc(db, "admins", email), {
+                        ...payload,
+                        createdAt: serverTimestamp(),
+                        createdBy: auth.currentUser.email
+                    });
+                }
+
+                resetAdminModal();
+
+                bootstrap.Modal.getInstance(
+                    document.getElementById("adminModal")
+                ).hide();
+
+                await loadAdminTable();
+            };
+        }
+
+        function bindAddAdminButton() {
+            const btn = document.getElementById("addAdminBtn");
+            if (!btn) return;
+
+            btn.onclick = () => {
+                openAddAdmin();
+            };
+        }
+
+        function openAddAdmin() {
+            resetAdminModal();
+
+            document.getElementById("adminModalTitle").innerText = "Add Admin";
+
+            bootstrap.Modal
+                .getOrCreateInstance(document.getElementById("adminModal"))
+                .show();
+        }
+
+
+        /* ---------- RESET MODAL ---------- */
+        function resetAdminModal() {
+            document.getElementById("adminId").value = "";
+            document.getElementById("adminEmailInput").value = "";
+            document.getElementById("adminEmailInput").disabled = false;
+            document.getElementById("adminRoleInput").value = "admin";
+            document.getElementById("adminActiveInput").checked = true;
+            document.getElementById("adminModalTitle").innerText = "Add Admin";
+        }
+
+
 
 
     </script>
